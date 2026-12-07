@@ -5,12 +5,13 @@ MinimumVersion: "2.3"
 Input:
   NAME: LAPS-for-macOS
   GITHUB_REPO: joshua-d-miller/LAPS-for-macOS
+  GITHUB_INCLUDE_PRELEASES: ''
 
 Process:
 - Processor: GitHubReleasesInfoProvider
   Arguments:
     github_repo: '%GITHUB_REPO%'
-    include_prereleases: 'true'
+    include_prereleases: '%GITHUB_INCLUDE_PRELEASES%'
 
 - Processor: com.github.homebysix.VersionSplitter/VersionSplitter
   Arguments:
