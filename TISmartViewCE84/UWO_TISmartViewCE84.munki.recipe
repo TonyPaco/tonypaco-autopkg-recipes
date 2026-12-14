@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Description</key>
+	<string>Downloads the latest TI-SmartView CE for the TI-84 Plus Family and imports it into Munki.</string>
+	<key>Identifier</key>
+	<string>local.munki.UWO_TISmartViewCE84</string>
+	<key>Input</key>
+	<dict>
+		<key>MUNKI_CATEGORY</key>
+		<string>Mathematics</string>
+		<key>MUNKI_REPO_SUBDIR</key>
+		<string>apps/texasinstruments</string>
+		<key>NAME</key>
+		<string>TISmartViewCE84</string>
+		<key>pkginfo</key>
+		<dict>
+			<key>catalogs</key>
+			<array>
+				<string>Incoming</string>
+			</array>
+			<key>category</key>
+			<string>%MUNKI_CATEGORY%</string>
+			<key>description</key>
+			<string>&lt;!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd"&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta http-equiv="Content-Type" content="text/html; charset=utf-8"&gt;
+  &lt;meta http-equiv="Content-Style-Type" content="text/css"&gt;
+  &lt;title&gt;&lt;/title&gt;
+  &lt;meta name="Generator" content="Cocoa HTML Writer"&gt;
+  &lt;meta name="CocoaVersion" content="2487.5"&gt;
+  &lt;style type="text/css"&gt;
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
+    span.s1 {font-kerning: none}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;p class="p1"&gt;&lt;span class="s1" style="color: #ff0000;"&gt;&lt;b&gt;NOTE: This software does NOT come licensed via MSC. Users will have to have purchased their own licenses in order to use this software.&lt;/b&gt;&lt;br&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p class="p1"&gt;&lt;span class="s1"&gt;This easy-to-use software emulates the TI-84 Plus family of graphing calculators, allowing the educator to project an interactive representation of the calculator’s display to the entire class.&lt;/span&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</string>
+			<key>developer</key>
+			<string>Texas Instruments Incorporated</string>
+			<key>display_name</key>
+			<string>TI-SmartView CE</string>
+			<key>icon_name</key>
+			<string>TISmartViewCE84_icon.png</string>
+			<key>name</key>
+			<string>%NAME%</string>
+			<key>preinstall_alert</key>
+			<dict>
+				<key>alert_detail</key>
+				<string>To reiterate, This software does NOT come licensed via MSC. Users will have to have purchased their own licenses in order to use this software in the long term.</string>
+				<key>alert_title</key>
+				<string>Unlicensed Software</string>
+				<key>cancel_label</key>
+				<string>No Thanks</string>
+				<key>ok_label</key>
+				<string>I Understand</string>
+			</dict>
+			<key>unattended_install</key>
+			<true/>
+			<key>uninstall_method</key>
+			<string>uninstall_script</string>
+			<key>uninstall_script</key>
+			<string>#!/usr/bin/env zsh
+
+/bin/rm -Rf \
+"/Applications/TI-SmartView CE for the TI-84 Plus Family.app" \
+"/Library/Fonts/TI83PlusFrenchKeys.ttf" \
+"/Library/Fonts/TI83PremiumCEKeys.ttf" \
+"/Library/Fonts/TI84KeySymbols.ttf" \
+"/Library/Fonts/TI84PlusCEKeys.ttf" 
+
+/usr/sbin/pkgutil --forget com.ti.et.smartview.TI-SmartViewCE84
+
+exit 0</string>
+		</dict>
+	</dict>
+	<key>MinimumVersion</key>
+	<string>2.3</string>
+	<key>ParentRecipe</key>
+	<string>local.download.UWO_TISmartViewCE84</string>
+	<key>Process</key>
+	<array>
+		<dict>
+			<key>Arguments</key>
+			<dict>
+				<key>pkg_path</key>
+				<string>%pathname%</string>
+				<key>repo_subdirectory</key>
+				<string>%MUNKI_REPO_SUBDIR%</string>
+			</dict>
+			<key>Processor</key>
+			<string>MunkiImporter</string>
+		</dict>
+	</array>
+</dict>
+</plist>
